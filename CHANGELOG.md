@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+### Install
+
+- **The installer puts `rhebok` on your PATH itself.** When the folder it
+  links `rhebok` into is not on your PATH, `rhebok install` now adds one
+  marked line to your shell profile (`~/.zshrc`, `~/.bashrc` and your bash
+  login file, a fish `conf.d` file, or `~/.profile`) instead of asking you to
+  copy an `export PATH=...` line. It never adds the line twice, leaves a
+  profile that already names the folder alone, and skips it under `--quiet`,
+  so `rhebok update` does not touch your profile. `rhebok uninstall` takes the
+  line out again. `--no-modify-path` or `RHEBOK_NO_MODIFY_PATH=1` keeps the
+  old behaviour.
+
 ### Session start
 
 - **Session-start output is one document.** When a newer release was available
